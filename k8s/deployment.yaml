@@ -1,0 +1,19 @@
+apiVersion: apps/v1 # API version for Deployments   
+kind: Deployment  # Type of resource being created
+metadata:     # Metadata for the Deployment
+  name: reactjs-app
+spec:        # Specification of the Deployment
+  replicas: 2
+  selector:  # Selector for the Deployment
+    matchLabels:
+      app: reactjs-app
+  template:  # Template for the Deployment
+    metadata:
+      labels:  # Labels for the Deployment
+        app: reactjs-app
+    spec:
+      containers:  # Containers for the Deployment
+      - name: reactjs-app
+        image: pradyumchopade/react-hello-world:latest  # Image for the Deployment      
+        ports:  # Ports for the Deployment
+        - containerPort: 3000  # Container port for the Deployment
